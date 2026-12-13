@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Un tulipán para ti</title>
+<meta name="claude:search" content="Un tulipán rosa que se dibuja lentamente trazo a trazo sobre un fondo de atardecer, con música suave de fondo. La persona pulsa un botón, ve aparecer el tallo, las hojas y los pétalos, y luego la flor se balancea entre destellos. Solo tiene un botón para dibujar y otro para repetir. Es como una tarjeta animada o un regalo digital.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600;700&family=Nunito:wght@500;700&display=swap">
+<style>
+:root{color-scheme:light dark;--bg1:light-dark(#fff0f4,#1b0a18);--bg2:light-dark(#f6c6d6,#4a1438);--ink:light-dark(#4a0f2c,#ffe6ee);--line:light-dark(#b0124f,#ffd1dc);--stemline:light-dark(#2f7a2a,#a6eb93);--btn:light-dark(#c2185b,#ff6f9c);--btnink:light-dark(#fff,#2a0a1d)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;color:var(--ink);font:16px/1.55 Nunito,system-ui,sans-serif;background:radial-gradient(120% 90% at 50% 15%,var(--bg2),var(--bg1) 70%);background-attachment:fixed;overflow-x:clip;display:grid;place-items:center;min-height:100dvh}
+button,label.b{font:700 16px Nunito,system-ui,sans-serif;min-height:44px;padding:10px 20px;border-radius:999px;border:0;background:var(--btn);color:var(--btnink);cursor:pointer;display:inline-flex;align-items:center;gap:8px}
+button.g,label.g{background:transparent;color:var(--ink);box-shadow:inset 0 0 0 2px color-mix(in srgb,var(--ink) 35%,transparent)}
+button:focus-visible,label.b:focus-within{outline:3px solid var(--line);outline-offset:3px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.d{fill-opacity:1!important;stroke-dashoffset:0!important}#msg{opacity:1!important}}
+</style>
+</head>
+<body>
+<style>
+main{width:min(100%,560px);padding:16px;display:grid;justify-items:center;gap:8px}
+svg{width:100%;height:auto;max-height:78dvh;overflow:visible}
+.d{fill-opacity:0;stroke-dasharray:1;stroke-dashoffset:1;stroke-linecap:round;stroke-linejoin:round}
+.go .d{animation:draw var(--t,3s) ease-in-out var(--d,0s) forwards,fill 3s ease var(--f,0s) forwards}
+@keyframes draw{to{stroke-dashoffset:0}}
+@keyframes fill{to{fill-opacity:1}}
+.pet{stroke:var(--line);stroke-width:2.2}
+.stem{fill:none;stroke:url(#gs);stroke-width:8}
+.leaf{stroke:var(--stemline);stroke-width:2}
+#plant{transform-box:view-box;transform-origin:200px 575px}
+.done #plant{animation:sway 7s ease-in-out infinite alternate}
+@keyframes sway{from{transform:rotate(-1.6deg)}to{transform:rotate(1.6deg)}}
+#bloom{filter:drop-shadow(0 0 0 transparent);transition:filter 4s}
+.done #bloom{filter:drop-shadow(0 0 18px rgba(255,120,170,.55))}
+#spark circle{opacity:0}
+.done #spark circle{animation:rise var(--t) linear var(--d) infinite}
+@keyframes rise{0%{opacity:0;transform:translate(0,0)}15%{opacity:.9}100%{opacity:0;transform:translate(var(--x),-170px)}}
+#msg{font:700 clamp(34px,8vw,52px)/1.05 "Dancing Script",cursive;margin:0;opacity:0;transition:opacity 3s;text-align:center}
+.done #msg{opacity:1}
+.bar{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;min-height:44px}
+#start{flex-direction:column;align-items:center}
+#start.off{display:none}
+.link{font-size:14px;opacity:.7;text-decoration:underline;cursor:pointer;position:relative}
+.link:focus-within{outline:2px solid var(--line)}
+input[type=file]{position:absolute;width:1px;height:1px;opacity:0}
+</style>
+
+<main id="stage">
+<svg viewBox="0 0 400 600" role="img" aria-label="Tulipán rosa dibujándose">
+  <defs>
+    <linearGradient id="gs" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#2e7d32"/><stop offset="1" stop-color="#8bd66f"/></linearGradient>
+    <linearGradient id="gl" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#1f6b2a"/><stop offset="1" stop-color="#7fd16a"/></linearGradient>
+    <radialGradient id="gb" cx=".5" cy=".15" r=".95"><stop offset="0" stop-color="#ffb3c9"/><stop offset=".55" stop-color="#e94b82"/><stop offset="1" stop-color="#9c0f45"/></radialGradient>
+    <radialGradient id="gf" cx=".5" cy=".2" r=".9"><stop offset="0" stop-color="#ffd3e0"/><stop offset=".5" stop-color="#ff6f9c"/><stop offset="1" stop-color="#c2185b"/></radialGradient>
+    <radialGradient id="gside" cx=".3" cy=".2" r="1"><stop offset="0" stop-color="#ffc1d4"/><stop offset=".6" stop-color="#f0588d"/><stop offset="1" stop-color="#a8124c"/></radialGradient>
+    <radialGradient id="ground" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#6fbf5a" stop-opacity=".45"/><stop offset="1" stop-color="#6fbf5a" stop-opacity="0"/></radialGradient>
+  </defs>
+  <ellipse cx="200" cy="578" rx="130" ry="16" fill="url(#ground)"/>
+  <g id="plant">
+    <path class="d stem" pathLength="1" style="--t:5s;--d:.3s;--f:99s" d="M200 578 C 194 500, 210 400, 200 262"/>
+    <path class="d leaf" pathLength="1" fill="url(#gl)" style="--t:3.5s;--d:4.5s;--f:10s" d="M198 540 C 140 500, 100 420, 112 330 C 150 380, 178 440, 199 490"/>
+    <path class="d leaf" pathLength="1" fill="url(#gl)" style="--t:3.5s;--d:6.5s;--f:10.5s" d="M202 515 C 262 470, 298 395, 290 305 C 256 365, 226 420, 202 465"/>
+    <g id="bloom">
+      <path class="d pet" pathLength="1" fill="url(#gb)" style="--t:3.2s;--d:9.5s;--f:19s" d="M200 268 C 158 238, 148 160, 200 92 C 252 160, 242 238, 200 268 Z"/>
+      <path class="d pet" pathLength="1" fill="url(#gside)" style="--t:3.2s;--d:11.5s;--f:19.6s" d="M200 274 C 142 270, 110 214, 124 124 C 164 142, 196 194, 200 274 Z"/>
+      <path class="d pet" pathLength="1" fill="url(#gside)" style="--t:3.2s;--d:13.5s;--f:20.2s" d="M200 274 C 258 270, 290 214, 276 124 C 236 142, 204 194, 200 274 Z"/>
+      <path class="d pet" pathLength="1" fill="url(#gf)" style="--t:4s;--d:15.5s;--f:20.8s" d="M200 278 C 156 266, 146 196, 176 140 C 186 124, 195 114, 200 106 C 205 114, 214 124, 224 140 C 254 196, 244 266, 200 278 Z"/>
+      <path class="d" pathLength="1" fill="none" stroke="#fff" stroke-opacity=".55" stroke-width="2" style="--t:2.5s;--d:20s;--f:99s" d="M200 262 C 194 226, 195 172, 200 122"/>
+      <path class="d" pathLength="1" fill="none" stroke="#fff" stroke-opacity=".35" stroke-width="1.6" style="--t:2.5s;--d:20.6s;--f:99s" d="M184 255 C 170 220, 168 180, 180 148"/>
+      <path class="d" pathLength="1" fill="none" stroke="#fff" stroke-opacity=".35" stroke-width="1.6" style="--t:2.5s;--d:21.2s;--f:99s" d="M216 255 C 230 220, 232 180, 220 148"/>
+    </g>
+  </g>
+  <g id="spark"></g>
+</svg>
+<p id="msg">Para ti</p>
+<div class="bar" id="start">
+  <button id="go">Dibujar</button>
+</div>
+<button class="g" id="again" hidden>Otra vez</button>
+</main>
+
+<script>
+{
+const $=id=>document.getElementById(id);
+const stage=$('stage'),start=$('start');
+let ac=null,master=null,fx=null,timer=null,muted=false,audioEl=null,doneT=null;
+
+// destellos
+const sp=$('spark');
+sp.innerHTML=Array.from({length:22},(_,i)=>{
+  const x=110+Math.random()*180,y=120+Math.random()*200,r=1+Math.random()*2.4;
+  const c=i%3?'#ffe3ec':'#fff6b0';
+  return `<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${r.toFixed(1)}" fill="${c}" style="--t:${(4+Math.random()*4).toFixed(2)}s;--d:${(Math.random()*5).toFixed(2)}s;--x:${(Math.random()*60-30).toFixed(0)}px"/>`;
+}).join('');
+
+// canción propia
+$('song')&&$('song').addEventListener('change',e=>{
+  const f=e.target.files&&e.target.files[0];
+  if(!f)return;
+  if(audioEl){audioEl.pause();URL.revokeObjectURL(audioEl.src)}
+  audioEl=new Audio(URL.createObjectURL(f));audioEl.loop=true;
+  e.target.parentNode.firstChild.textContent=f.name+' ✓';
+});
+
+// música original generada
+const mtof=m=>440*2**((m-69)/12);
+const chords=[[48,55,64,71],[45,52,60,67],[41,48,57,64],[43,50,59,62]];
+const arp=[0,1,2,3,2,1,2,3];
+const mel=[76,null,null,74,72,null,null,null,72,null,null,71,69,null,null,null,69,null,72,null,77,null,76,null,74,null,null,null,71,null,null,null];
+const eighth=60/66/2;
+
+function tone(m,t,dur,vol,type,att){
+  const o=ac.createOscillator(),g=ac.createGain();
+  o.type=type;o.frequency.value=mtof(m);
+  g.gain.setValueAtTime(0.0001,t);
+  g.gain.linearRampToValueAtTime(vol,t+att);
+  g.gain.exponentialRampToValueAtTime(0.0001,t+dur);
+  o.connect(g);g.connect(master);g.connect(fx);
+  o.start(t);o.stop(t+dur+.1);
+}
+function piano(m,t,dur,vol){tone(m,t,dur,vol,'triangle',.015);tone(m+12,t,dur*.6,vol*.25,'sine',.01)}
+function step(n,t){
+  const s=n%8,bar=Math.floor(n/8)%4,ch=chords[bar];
+  if(s===0)ch.forEach(m=>tone(m,t,eighth*8.5,.035,'sine',1.2));
+  piano(ch[arp[s]]+12,t,1.4,.045);
+  const mm=mel[n%32];
+  if(mm&&n>=32)piano(mm,t,2.2,.09);
+}
+function startMusic(){
+  if(audioEl){audioEl.currentTime=0;audioEl.volume=muted?0:1;audioEl.play().catch(()=>{});return}
+  try{
+    if(!ac){
+      ac=new (window.AudioContext||window.webkitAudioContext)();
+      master=ac.createGain();master.connect(ac.destination);
+      fx=ac.createDelay(1);fx.delayTime.value=.42;
+      const fb=ac.createGain();fb.gain.value=.38;
+      const lp=ac.createBiquadFilter();lp.type='lowpass';lp.frequency.value=2000;
+      fx.connect(fb);fb.connect(lp);lp.connect(fx);fx.connect(master);
+    }
+    ac.resume();
+    master.gain.cancelScheduledValues(ac.currentTime);
+    master.gain.setValueAtTime(0.0001,ac.currentTime);
+    master.gain.linearRampToValueAtTime(muted?0.0001:.6,ac.currentTime+4);
+    clearInterval(timer);
+    let next=ac.currentTime+.15,n=0;
+    timer=setInterval(()=>{while(next<ac.currentTime+.5){step(n,next);next+=eighth;n++}},100);
+  }catch(e){}
+}
+
+function draw(){
+  stage.classList.remove('go','done');
+  void stage.offsetWidth;
+  stage.classList.add('go');
+  clearTimeout(doneT);
+  doneT=setTimeout(()=>{stage.classList.add('done');$('again').hidden=false},23500);
+}
+
+$('go').addEventListener('click',()=>{
+  start.classList.add('off');
+  startMusic();draw();
+});
+$('again').addEventListener('click',()=>{$('again').hidden=true;draw()});
+}
+</script>
+</body>
+</html>
